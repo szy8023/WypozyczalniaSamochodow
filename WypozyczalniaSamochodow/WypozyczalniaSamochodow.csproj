@@ -75,6 +75,9 @@
 	  <MauiXaml Update="Views\RezerwacjePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\SzczegolyPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\ZarzadzaniePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

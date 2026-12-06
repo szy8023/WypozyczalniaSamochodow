@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WypozyczalniaSamochodow.Views.SzczegolyPage"
+    Title="Szczegóły samochodu"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="#F4F5F7">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Image Source="{Binding Zdjecie}"
+                   HeightRequest="250"
+                   Aspect="AspectFit"/>
+
+            <HorizontalStackLayout Spacing="6">
+
+                <Label Text="{Binding Marka}"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#172C49"/>
+
+                <Label Text="{Binding Model}"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#172C49"/>
+
+            </HorizontalStackLayout>
+
+            <Label Text="Niedostępny"
+                   TextColor="Red"
+                   FontAttributes="Bold">
+
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label"
+                                 Binding="{Binding Dostepny}"
+                                 Value="True">
+
+                        <Setter Property="Text"
+                                Value="Dostępny"/>
+
+                        <Setter Property="TextColor"
+                                Value="#27834D"/>
+
+                    </DataTrigger>
+                </Label.Triggers>
+
+            </Label>
+
+            <Label Text="Parametry techniczne"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="15">
+
+                    <Label Grid.Row="0"
+                           Text="Rok produkcji"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="0" Grid.Column="1"
+                           Text="{Binding RokProdukcji}"
+                           TextColor="Black"/>
+
+                    <Label Grid.Row="1"
+                           Text="Paliwo"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="1" Grid.Column="1"
+                           Text="{Binding Paliwo}"
+                           TextColor="Black"/>
+
+                    <Label Grid.Row="2"
+                           Text="Moc silnika"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="2" Grid.Column="1"
+                           Text="{Binding Moc, StringFormat='{0} KM'}"
+                           TextColor="Black"/>
+
+                    <Label Grid.Row="3"
+                           Text="Skrzynia biegów"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="3" Grid.Column="1"
+                           Text="{Binding SkrzyniaBiegow}"
+                           TextColor="Black"/>
+
+                    <Label Grid.Row="4"
+                           Text="Liczba miejsc"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="4" Grid.Column="1"
+                           Text="{Binding LiczbaMiejsc}"
+                           TextColor="Black"/>
+
+                    <Label Grid.Row="5"
+                           Text="Kategoria"
+                           TextColor="Gray"/>
+
+                    <Label Grid.Row="5" Grid.Column="1"
+                           Text="{Binding Kategoria}"
+                           TextColor="Black"/>
+
+                </Grid>
+
+            </Border>
+
+            <Label Text="Cena wypożyczenia"
+                   FontSize="16"
+                   TextColor="Gray"/>
+
+            <Label Text="{Binding CenaZaDobe,
+                         StringFormat='{0:0} zł / doba'}"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Button Text="Wypożycz samochód"
+                    BackgroundColor="#172C49"
+                    TextColor="White"
+                    FontSize="16"
+                    HeightRequest="50"
+                    CornerRadius="8"
+                    IsEnabled="{Binding Dostepny}"
+                    Clicked="Wypozycz_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

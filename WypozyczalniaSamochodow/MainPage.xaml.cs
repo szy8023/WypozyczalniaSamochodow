@@ -1,4 +1,5 @@
 ﻿using WypozyczalniaSamochodow.Models;
+using WypozyczalniaSamochodow.Views;
 
 namespace WypozyczalniaSamochodow
 {
@@ -67,10 +68,8 @@ namespace WypozyczalniaSamochodow
             Samochod samochod =
                 (Samochod)przycisk.CommandParameter;
 
-            await DisplayAlert(
-                samochod.Marka + " " + samochod.Model,
-                "Cena za dobę: " + samochod.CenaZaDobe + " zł",
-                "OK");
+            await Navigation.PushAsync(
+                new SzczegolyPage(samochod));
         }
     }
 }
