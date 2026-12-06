@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WypozyczalniaSamochodow.Views.RezerwacjePage"
+    Title="Rezerwacje"
+    BackgroundColor="#F4F5F7">
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+
+        <Label Text="Moje rezerwacje"
+               FontSize="26"
+               FontAttributes="Bold"
+               TextColor="#172C49"/>
+
+        <Label Text="Lista wypożyczeń samochodów"
+               TextColor="Gray"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
