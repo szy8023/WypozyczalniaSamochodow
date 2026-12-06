@@ -6,16 +6,112 @@
     Title="Zarządzanie"
     BackgroundColor="#F4F5F7">
 
-    <VerticalStackLayout Padding="15" Spacing="10">
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="15"
+          RowSpacing="12">
 
-        <Label Text="Panel zarządzania"
-               FontSize="26"
-               FontAttributes="Bold"
-               TextColor="#172C49"/>
+        <VerticalStackLayout Grid.Row="0" Spacing="5">
 
-        <Label Text="Zarządzaj wypożyczalnią samochodów"
-               TextColor="Gray"/>
+            <Label Text="Panel zarządzania"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
 
-    </VerticalStackLayout>
+            <Label Text="Zarządzaj samochodami w wypożyczalni"
+                   TextColor="Gray"/>
+
+        </VerticalStackLayout>
+
+        <Button Grid.Row="1"
+                Text="+ Dodaj samochód"
+                BackgroundColor="#172C49"
+                TextColor="White"
+                HeightRequest="45"
+                Clicked="Dodaj_Clicked"/>
+
+        <CollectionView Grid.Row="2"
+                        x:Name="ListaSamochodow"
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Brak samochodów"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#DDDDDD"
+                            Padding="12">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Grid ColumnDefinitions="110,*"
+                                  ColumnSpacing="12">
+
+                                <Image Source="{Binding Zdjecie}"
+                                       HeightRequest="90"
+                                       Aspect="AspectFit"/>
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="5">
+
+                                    <Label Text="{Binding Marka}"
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           TextColor="#172C49"/>
+
+                                    <Label Text="{Binding Model}"
+                                           FontSize="16"
+                                           TextColor="Black"/>
+
+                                    <Label Text="{Binding CenaZaDobe,
+                                           StringFormat='{0:0} zł / doba'}"
+                                           TextColor="#172C49"
+                                           FontAttributes="Bold"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="10">
+
+                                <Button Text="Edytuj"
+                                        BackgroundColor="#172C49"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="Edytuj_Clicked"/>
+
+                                <Button Grid.Column="1"
+                                        Text="Usuń"
+                                        BackgroundColor="#B83232"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="Usun_Clicked"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>

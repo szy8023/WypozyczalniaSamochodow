@@ -72,6 +72,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="Views\EdycjaSamochoduPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\RezerwacjePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

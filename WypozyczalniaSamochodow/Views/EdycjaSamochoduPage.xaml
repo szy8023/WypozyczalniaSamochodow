@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WypozyczalniaSamochodow.Views.EdycjaSamochoduPage"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="#F4F5F7">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="15" Spacing="12">
+
+            <Label x:Name="Naglowek"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Label Text="Marka" TextColor="Gray"/>
+
+            <Entry x:Name="MarkaEntry"
+                   Placeholder="np. BMW"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Model" TextColor="Gray"/>
+
+            <Entry x:Name="ModelEntry"
+                   Placeholder="np. M4 Competition"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Rok produkcji" TextColor="Gray"/>
+
+            <Entry x:Name="RokEntry"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Paliwo" TextColor="Gray"/>
+
+            <Picker x:Name="PaliwoPicker"
+                    Title="Wybierz paliwo"
+                    BackgroundColor="White"
+                    TextColor="Black">
+
+                <Picker.Items>
+                    <x:String>Benzyna</x:String>
+                    <x:String>Diesel</x:String>
+                    <x:String>Hybryda</x:String>
+                    <x:String>Elektryczny</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Moc silnika (KM)" TextColor="Gray"/>
+
+            <Entry x:Name="MocEntry"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Skrzynia biegów" TextColor="Gray"/>
+
+            <Picker x:Name="SkrzyniaPicker"
+                    Title="Wybierz skrzynię"
+                    BackgroundColor="White"
+                    TextColor="Black">
+
+                <Picker.Items>
+                    <x:String>Manualna</x:String>
+                    <x:String>Automatyczna</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Liczba miejsc" TextColor="Gray"/>
+
+            <Entry x:Name="MiejscaEntry"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Kategoria" TextColor="Gray"/>
+
+            <Picker x:Name="KategoriaPicker"
+                    Title="Wybierz kategorię"
+                    BackgroundColor="White"
+                    TextColor="Black">
+
+                <Picker.Items>
+                    <x:String>Sportowe</x:String>
+                    <x:String>Osobowe</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Cena za dobę (zł)"
+                   TextColor="Gray"/>
+
+            <Entry x:Name="CenaEntry"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Label Text="Nazwa pliku zdjęcia"
+                   TextColor="Gray"/>
+
+            <Entry x:Name="ZdjecieEntry"
+                   Placeholder="np. bmw_m4.jpg"
+                   BackgroundColor="White"
+                   TextColor="Black"/>
+
+            <Button Text="Zapisz samochód"
+                    BackgroundColor="#172C49"
+                    TextColor="White"
+                    HeightRequest="50"
+                    CornerRadius="8"
+                    Clicked="Zapisz_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

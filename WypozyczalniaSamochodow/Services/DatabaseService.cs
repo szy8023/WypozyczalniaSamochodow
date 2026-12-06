@@ -100,10 +100,16 @@ namespace WypozyczalniaSamochodow.Services
 
         public async Task DodajPrzykladoweSamochody()
         {
+            if (Preferences.Default.Get("SamochodyDodane", false))
+                return;
+
             int liczba = await baza.Table<Samochod>().CountAsync();
 
             if (liczba > 0)
+            {
+                Preferences.Default.Set("SamochodyDodane", true);
                 return;
+            }
 
             List<Samochod> samochody = new List<Samochod>()
     {
@@ -199,6 +205,7 @@ namespace WypozyczalniaSamochodow.Services
     };
 
             await baza.InsertAllAsync(samochody);
+            Preferences.Default.Set("SamochodyDodane", true);
         }
 
         public async Task DodajWypozyczenie(
