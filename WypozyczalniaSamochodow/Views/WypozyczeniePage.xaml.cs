@@ -7,7 +7,7 @@ namespace WypozyczalniaSamochodow.Views
         private Samochod samochod;
         private int liczbaDni;
         private double koszt;
-        private bool gotowy;
+        private bool gotowy = false;
 
         public WypozyczeniePage(Samochod wybranySamochod)
         {
@@ -17,9 +17,9 @@ namespace WypozyczalniaSamochodow.Views
             BindingContext = samochod;
 
             DataOdbioru.MinimumDate = DateTime.Today;
-            DataOdbioru.Date = DateTime.Today;
-
             DataZwrotu.MinimumDate = DateTime.Today.AddDays(1);
+
+            DataOdbioru.Date = DateTime.Today;
             DataZwrotu.Date = DateTime.Today.AddDays(1);
 
             gotowy = true;
@@ -28,7 +28,7 @@ namespace WypozyczalniaSamochodow.Views
         }
 
         private void Data_Changed(
-    object sender, DateChangedEventArgs e)
+            object sender, DateChangedEventArgs e)
         {
             if (!gotowy)
                 return;
@@ -63,7 +63,7 @@ namespace WypozyczalniaSamochodow.Views
                 "Liczba dni: " + liczbaDni;
 
             KosztLabel.Text =
-                $"Łączny koszt: {koszt:0.00} zł";
+                koszt.ToString("N2") + " zł";
         }
 
         private async void Zatwierdz_Clicked(
@@ -74,7 +74,7 @@ namespace WypozyczalniaSamochodow.Views
                 string.IsNullOrWhiteSpace(TelefonEntry.Text) ||
                 string.IsNullOrWhiteSpace(EmailEntry.Text))
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
                     "Uzupełnij wszystkie dane klienta.",
                     "OK");
@@ -82,21 +82,25 @@ namespace WypozyczalniaSamochodow.Views
                 return;
             }
 
-            if (TelefonEntry.Text.Length != 9 ||
-                !TelefonEntry.Text.All(char.IsDigit))
+            string telefon = TelefonEntry.Text.Trim();
+
+            if (telefon.Length != 9 ||
+                !telefon.All(char.IsDigit))
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
-                    "Podaj poprawny numer telefonu.",
+                    "Numer telefonu musi zawierać 9 cyfr.",
                     "OK");
 
                 return;
             }
 
-            if (!EmailEntry.Text.Contains("@") ||
-                !EmailEntry.Text.Contains("."))
+            string email = EmailEntry.Text.Trim();
+
+            if (!email.Contains("@") ||
+                !email.Contains("."))
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
                     "Podaj poprawny adres e-mail.",
                     "OK");
@@ -104,11 +108,20 @@ namespace WypozyczalniaSamochodow.Views
                 return;
             }
 
-            if (liczbaDni <= 0)
+            DateTime odbior =
+                DataOdbioru.Date ?? DateTime.Today;
+
+            DateTime zwrot =
+                DataZwrotu.Date ?? odbior.AddDays(1);
+
+            ObliczKoszt();
+
+            if (liczbaDni <= 0 ||
+                odbior.Date < DateTime.Today)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
-                    "Wybierz poprawny termin.",
+                    "Wybierz poprawny termin wypożyczenia.",
                     "OK");
 
                 return;
@@ -118,23 +131,28 @@ namespace WypozyczalniaSamochodow.Views
 
             try
             {
-                Samochod aktualnySamochod =
-                    await App.Baza.PobierzSamochod(samochod.Id);
+                bool dostepny =
+                    await App.Baza.CzyTerminDostepny(
+                        samochod.Id, odbior, zwrot);
 
-                if (aktualnySamochod == null ||
-                    !aktualnySamochod.Dostepny)
+                if (!dostepny)
                 {
-                    await DisplayAlert(
-                        "Błąd",
-                        "Samochód jest już niedostępny.",
+                    await DisplayAlertAsync(
+                        "Termin niedostępny",
+                        "Samochód jest już zarezerwowany " +
+                        "w wybranym terminie. Wybierz inne daty.",
                         "OK");
 
                     return;
                 }
 
-                bool potwierdzenie = await DisplayAlert(
-                    "Potwierdzenie",
-                    $"Koszt wypożyczenia: {koszt:0.00} zł",
+                bool potwierdzenie = await DisplayAlertAsync(
+                    "Potwierdzenie rezerwacji",
+                    samochod.Marka + " " + samochod.Model +
+                    "\nTermin: " +
+                    odbior.ToString("dd.MM.yyyy") + " - " +
+                    zwrot.ToString("dd.MM.yyyy") +
+                    "\nKoszt: " + koszt.ToString("N2") + " zł",
                     "Potwierdź",
                     "Anuluj");
 
@@ -145,15 +163,15 @@ namespace WypozyczalniaSamochodow.Views
                 {
                     Imie = ImieEntry.Text.Trim(),
                     Nazwisko = NazwiskoEntry.Text.Trim(),
-                    Telefon = TelefonEntry.Text.Trim(),
-                    Email = EmailEntry.Text.Trim()
+                    Telefon = telefon,
+                    Email = email
                 };
 
                 Wypozyczenie wypozyczenie = new Wypozyczenie
                 {
                     SamochodId = samochod.Id,
-                    DataOd = DataOdbioru.Date ?? DateTime.Today,
-                    DataDo = DataZwrotu.Date ?? DateTime.Today.AddDays(1),
+                    DataOd = odbior,
+                    DataDo = zwrot,
                     Koszt = koszt,
                     Status = "Aktywne"
                 };
@@ -161,20 +179,18 @@ namespace WypozyczalniaSamochodow.Views
                 await App.Baza.DodajWypozyczenie(
                     klient, wypozyczenie);
 
-                samochod.Dostepny = false;
-
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Sukces",
-                    "Samochód został wypożyczony.",
+                    "Rezerwacja została zapisana.",
                     "OK");
 
                 await Navigation.PopToRootAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
-                    "Nie udało się zapisać wypożyczenia.",
+                    ex.Message,
                     "OK");
             }
             finally

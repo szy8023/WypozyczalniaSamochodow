@@ -13,6 +13,8 @@ namespace WypozyczalniaSamochodow.Views
 
             await App.Baza.UtworzTabele();
 
+            await App.Baza.AktualizujDostepnosc();
+
             var samochody =
                 await App.Baza.PobierzSamochody();
 
@@ -22,25 +24,44 @@ namespace WypozyczalniaSamochodow.Views
             var rezerwacje =
                 await App.Baza.PobierzWypozyczenia();
 
+            DateTime dzisiaj = DateTime.Today;
+
             SamochodyLabel.Text =
                 samochody.Count.ToString();
 
             DostepneLabel.Text =
-                samochody.Count(s => s.Dostepny).ToString();
+                samochody.Count(s => s.Dostepny)
+                .ToString();
 
             WypozyczoneLabel.Text =
-                samochody.Count(s => !s.Dostepny).ToString();
+                samochody.Count(s => !s.Dostepny)
+                .ToString();
 
             RezerwacjeLabel.Text =
                 rezerwacje.Count.ToString();
 
-            AktywneLabel.Text =
-                rezerwacje.Count(r =>
-                    r.Status == "Aktywne").ToString();
+            ZaplanowaneLabel.Text = rezerwacje
+                .Count(r =>
+                    r.Status != "Zakończone" &&
+                    r.DataOd.Date > dzisiaj)
+                .ToString();
 
-            ZakonczoneLabel.Text =
-                rezerwacje.Count(r =>
-                    r.Status == "Zakończone").ToString();
+            AktywneLabel.Text = rezerwacje
+                .Count(r =>
+                    r.Status != "Zakończone" &&
+                    r.DataOd.Date <= dzisiaj &&
+                    r.DataDo.Date > dzisiaj)
+                .ToString();
+
+            OczekujaceLabel.Text = rezerwacje
+                .Count(r =>
+                    r.Status != "Zakończone" &&
+                    r.DataDo.Date <= dzisiaj)
+                .ToString();
+
+            ZakonczoneLabel.Text = rezerwacje
+                .Count(r => r.Status == "Zakończone")
+                .ToString();
 
             KlienciLabel.Text =
                 klienci.Count.ToString();

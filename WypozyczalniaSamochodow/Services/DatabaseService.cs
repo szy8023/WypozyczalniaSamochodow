@@ -23,26 +23,24 @@ namespace WypozyczalniaSamochodow.Services
             await baza.CreateTableAsync<Wypozyczenie>();
         }
 
-        // Samochody
-
-        public async Task<List<Samochod>> PobierzSamochody()
+        public Task<List<Samochod>> PobierzSamochody()
         {
-            return await baza.Table<Samochod>().ToListAsync();
+            return baza.Table<Samochod>().ToListAsync();
         }
 
-        public async Task<Samochod> PobierzSamochod(int id)
+        public Task<Samochod> PobierzSamochod(int id)
         {
-            return await baza.Table<Samochod>()
+            return baza.Table<Samochod>()
                 .Where(s => s.Id == id)
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<int> ZapiszSamochod(Samochod samochod)
+        public Task<int> ZapiszSamochod(Samochod samochod)
         {
             if (samochod.Id == 0)
-                return await baza.InsertAsync(samochod);
-            else
-                return await baza.UpdateAsync(samochod);
+                return baza.InsertAsync(samochod);
+
+            return baza.UpdateAsync(samochod);
         }
 
         public async Task<int> UsunSamochod(Samochod samochod)
@@ -57,182 +55,122 @@ namespace WypozyczalniaSamochodow.Services
             return await baza.DeleteAsync(samochod);
         }
 
-        // Klienci
-
-        public async Task<List<Klient>> PobierzKlientow()
+        public Task<List<Klient>> PobierzKlientow()
         {
-            return await baza.Table<Klient>().ToListAsync();
+            return baza.Table<Klient>().ToListAsync();
         }
 
-        public async Task<Klient> PobierzKlienta(int id)
+        public Task<Klient> PobierzKlienta(int id)
         {
-            return await baza.Table<Klient>()
+            return baza.Table<Klient>()
                 .Where(k => k.Id == id)
                 .FirstOrDefaultAsync();
         }
 
-        public async Task<int> ZapiszKlienta(Klient klient)
+        public Task<int> ZapiszKlienta(Klient klient)
         {
             if (klient.Id == 0)
-                return await baza.InsertAsync(klient);
-            else
-                return await baza.UpdateAsync(klient);
+                return baza.InsertAsync(klient);
+
+            return baza.UpdateAsync(klient);
         }
 
-        // Wypozyczenia
-
-        public async Task<List<Wypozyczenie>> PobierzWypozyczenia()
+        public Task<List<Wypozyczenie>> PobierzWypozyczenia()
         {
-            return await baza.Table<Wypozyczenie>()
-                .ToListAsync();
+            return baza.Table<Wypozyczenie>().ToListAsync();
         }
 
-        public async Task<int> ZapiszWypozyczenie(
+        public Task<int> ZapiszWypozyczenie(
             Wypozyczenie wypozyczenie)
         {
             if (wypozyczenie.Id == 0)
-                return await baza.InsertAsync(wypozyczenie);
-            else
-                return await baza.UpdateAsync(wypozyczenie);
+                return baza.InsertAsync(wypozyczenie);
+
+            return baza.UpdateAsync(wypozyczenie);
         }
 
-
-
-        public async Task DodajPrzykladoweSamochody()
+        public async Task<bool> CzyTerminDostepny(
+            int samochodId, DateTime dataOd, DateTime dataDo)
         {
-            if (Preferences.Default.Get("SamochodyDodane", false))
-                return;
+            if (dataDo <= dataOd)
+                return false;
 
-            int liczba = await baza.Table<Samochod>().CountAsync();
+            int liczba = await baza.Table<Wypozyczenie>()
+                .Where(w =>
+                    w.SamochodId == samochodId &&
+                    w.Status != "Zakończone" &&
+                    w.DataOd < dataDo &&
+                    w.DataDo > dataOd)
+                .CountAsync();
 
-            if (liczba > 0)
+            return liczba == 0;
+        }
+
+        public async Task AktualizujDostepnosc()
+        {
+            var samochody = await PobierzSamochody();
+
+            DateTime dzisiaj = DateTime.Today;
+
+            foreach (var samochod in samochody)
             {
-                Preferences.Default.Set("SamochodyDodane", true);
-                return;
+                bool dostepny = await CzyTerminDostepny(
+                    samochod.Id,
+                    dzisiaj,
+                    dzisiaj.AddDays(1));
+
+                if (samochod.Dostepny != dostepny)
+                {
+                    samochod.Dostepny = dostepny;
+
+                    await baza.UpdateAsync(samochod);
+                }
             }
-
-            List<Samochod> samochody = new List<Samochod>()
-    {
-        new Samochod
-        {
-            Marka = "BMW",
-            Model = "M4 Competition",
-            RokProdukcji = 2024,
-            Paliwo = "Benzyna",
-            Moc = 510,
-            SkrzyniaBiegow = "Automatyczna",
-            LiczbaMiejsc = 4,
-            Kategoria = "Sportowe",
-            CenaZaDobe = 650,
-            Zdjecie = "bmw_m4.jpg",
-            Dostepny = true
-        },
-
-        new Samochod
-        {
-            Marka = "Audi",
-            Model = "RS6 Avant",
-            RokProdukcji = 2024,
-            Paliwo = "Benzyna",
-            Moc = 600,
-            SkrzyniaBiegow = "Automatyczna",
-            LiczbaMiejsc = 5,
-            Kategoria = "Sportowe",
-            CenaZaDobe = 800,
-            Zdjecie = "audi_rs6.jpg",
-            Dostepny = true
-        },
-
-        new Samochod
-        {
-            Marka = "Mercedes",
-            Model = "AMG C63 S",
-            RokProdukcji = 2022,
-            Paliwo = "Benzyna",
-            Moc = 510,
-            SkrzyniaBiegow = "Automatyczna",
-            LiczbaMiejsc = 5,
-            Kategoria = "Sportowe",
-            CenaZaDobe = 700,
-            Zdjecie = "mercedes_c63.jpg",
-            Dostepny = true
-        },
-
-        new Samochod
-        {
-            Marka = "Porsche",
-            Model = "911 Carrera",
-            RokProdukcji = 2024,
-            Paliwo = "Benzyna",
-            Moc = 385,
-            SkrzyniaBiegow = "Automatyczna",
-            LiczbaMiejsc = 4,
-            Kategoria = "Sportowe",
-            CenaZaDobe = 1200,
-            Zdjecie = "porsche_911.jpg",
-            Dostepny = true
-        },
-
-        new Samochod
-        {
-            Marka = "Volkswagen",
-            Model = "Golf",
-            RokProdukcji = 2023,
-            Paliwo = "Benzyna",
-            Moc = 150,
-            SkrzyniaBiegow = "Manualna",
-            LiczbaMiejsc = 5,
-            Kategoria = "Osobowe",
-            CenaZaDobe = 150,
-            Zdjecie = "vw_golf.jpg",
-            Dostepny = true
-        },
-
-        new Samochod
-        {
-            Marka = "Toyota",
-            Model = "Corolla",
-            RokProdukcji = 2023,
-            Paliwo = "Hybryda",
-            Moc = 140,
-            SkrzyniaBiegow = "Automatyczna",
-            LiczbaMiejsc = 5,
-            Kategoria = "Osobowe",
-            CenaZaDobe = 180,
-            Zdjecie = "toyota_corolla.jpg",
-            Dostepny = true
-        }
-    };
-
-            await baza.InsertAllAsync(samochody);
-            Preferences.Default.Set("SamochodyDodane", true);
         }
 
         public async Task DodajWypozyczenie(
-    Klient klient, Wypozyczenie wypozyczenie)
+            Klient klient, Wypozyczenie wypozyczenie)
         {
-            await baza.RunInTransactionAsync(polaczenie =>
+            await baza.RunInTransactionAsync(b =>
             {
-                Samochod samochod =
-                    polaczenie.Find<Samochod>(
-                        wypozyczenie.SamochodId);
+                var samochod = b.Find<Samochod>(
+                    wypozyczenie.SamochodId);
 
-                if (samochod == null || !samochod.Dostepny)
+                if (samochod == null)
                 {
-                    throw new InvalidOperationException(
-                        "Samochód niedostępny");
+                    throw new Exception(
+                        "Nie znaleziono samochodu.");
                 }
 
-                polaczenie.Insert(klient);
+                if (wypozyczenie.DataOd.Date < DateTime.Today ||
+                    wypozyczenie.DataDo <= wypozyczenie.DataOd)
+                {
+                    throw new Exception(
+                        "Nieprawidłowy termin wypożyczenia.");
+                }
+
+                int kolizje = b.Table<Wypozyczenie>()
+                    .Where(w =>
+                        w.SamochodId == wypozyczenie.SamochodId &&
+                        w.Status != "Zakończone" &&
+                        w.DataOd < wypozyczenie.DataDo &&
+                        w.DataDo > wypozyczenie.DataOd)
+                    .Count();
+
+                if (kolizje > 0)
+                {
+                    throw new Exception(
+                        "Samochód jest już zarezerwowany w tym terminie.");
+                }
+
+                b.Insert(klient);
 
                 wypozyczenie.KlientId = klient.Id;
 
-                polaczenie.Insert(wypozyczenie);
-
-                samochod.Dostepny = false;
-
-                polaczenie.Update(samochod);
+                b.Insert(wypozyczenie);
             });
+
+            await AktualizujDostepnosc();
         }
 
         public async Task<List<RezerwacjaInfo>> PobierzRezerwacje()
@@ -242,25 +180,36 @@ namespace WypozyczalniaSamochodow.Services
             List<RezerwacjaInfo> rezerwacje =
                 new List<RezerwacjaInfo>();
 
-            foreach (var w in wypozyczenia)
+            foreach (var wypozyczenie in wypozyczenia)
             {
-                var samochod = await PobierzSamochod(w.SamochodId);
-                var klient = await PobierzKlienta(w.KlientId);
+                var samochod = await PobierzSamochod(
+                    wypozyczenie.SamochodId);
+
+                var klient = await PobierzKlienta(
+                    wypozyczenie.KlientId);
 
                 if (samochod == null || klient == null)
                     continue;
 
                 rezerwacje.Add(new RezerwacjaInfo
                 {
-                    Id = w.Id,
-                    Samochod = samochod.Marka + " " + samochod.Model,
+                    Id = wypozyczenie.Id,
+
+                    Samochod = samochod.Marka + " " +
+                               samochod.Model,
+
                     Zdjecie = samochod.Zdjecie,
-                    Klient = klient.Imie + " " + klient.Nazwisko,
+
+                    Klient = klient.Imie + " " +
+                             klient.Nazwisko,
+
                     Telefon = klient.Telefon,
-                    DataOd = w.DataOd,
-                    DataDo = w.DataDo,
-                    Koszt = w.Koszt,
-                    Status = w.Status
+
+                    DataOd = wypozyczenie.DataOd,
+                    DataDo = wypozyczenie.DataDo,
+
+                    Koszt = wypozyczenie.Koszt,
+                    Status = wypozyczenie.Status
                 });
             }
 
@@ -271,33 +220,145 @@ namespace WypozyczalniaSamochodow.Services
 
         public async Task ZwrocSamochod(int id)
         {
-            await baza.RunInTransactionAsync(polaczenie =>
+            await baza.RunInTransactionAsync(b =>
             {
-                var wypozyczenie =
-                    polaczenie.Find<Wypozyczenie>(id);
+                var wypozyczenie = b.Find<Wypozyczenie>(id);
 
                 if (wypozyczenie == null ||
-                    wypozyczenie.Status != "Aktywne")
+                    wypozyczenie.Status == "Zakończone")
                 {
-                    throw new InvalidOperationException(
-                        "Wypożyczenie nie jest aktywne.");
+                    throw new Exception(
+                        "Nie znaleziono aktywnego wypożyczenia.");
                 }
 
-                var samochod = polaczenie.Find<Samochod>(
-                    wypozyczenie.SamochodId);
-
-                if (samochod == null)
+                if (wypozyczenie.DataOd.Date > DateTime.Today)
                 {
-                    throw new InvalidOperationException(
-                        "Nie znaleziono samochodu.");
+                    throw new Exception(
+                        "Wypożyczenie jeszcze się nie rozpoczęło.");
                 }
 
                 wypozyczenie.Status = "Zakończone";
-                samochod.Dostepny = true;
 
-                polaczenie.Update(wypozyczenie);
-                polaczenie.Update(samochod);
+                b.Update(wypozyczenie);
             });
+
+            await AktualizujDostepnosc();
+        }
+
+        public async Task DodajPrzykladoweSamochody()
+        {
+            if (Preferences.Default.Get(
+                "SamochodyDodane", false))
+                return;
+
+            int liczba = await baza.Table<Samochod>()
+                .CountAsync();
+
+            if (liczba > 0)
+            {
+                Preferences.Default.Set(
+                    "SamochodyDodane", true);
+
+                return;
+            }
+
+            List<Samochod> samochody = new List<Samochod>
+            {
+                new Samochod
+                {
+                    Marka = "BMW",
+                    Model = "M4 Competition",
+                    RokProdukcji = 2024,
+                    Paliwo = "Benzyna",
+                    Moc = 510,
+                    SkrzyniaBiegow = "Automatyczna",
+                    LiczbaMiejsc = 4,
+                    Kategoria = "Sportowe",
+                    CenaZaDobe = 650,
+                    Zdjecie = "bmw_m4.jpg",
+                    Dostepny = true
+                },
+
+                new Samochod
+                {
+                    Marka = "Audi",
+                    Model = "RS6 Avant",
+                    RokProdukcji = 2024,
+                    Paliwo = "Benzyna",
+                    Moc = 600,
+                    SkrzyniaBiegow = "Automatyczna",
+                    LiczbaMiejsc = 5,
+                    Kategoria = "Sportowe",
+                    CenaZaDobe = 800,
+                    Zdjecie = "audi_rs6.jpg",
+                    Dostepny = true
+                },
+
+                new Samochod
+                {
+                    Marka = "Mercedes",
+                    Model = "AMG C63 S",
+                    RokProdukcji = 2022,
+                    Paliwo = "Benzyna",
+                    Moc = 510,
+                    SkrzyniaBiegow = "Automatyczna",
+                    LiczbaMiejsc = 5,
+                    Kategoria = "Sportowe",
+                    CenaZaDobe = 700,
+                    Zdjecie = "mercedes_c63.jpg",
+                    Dostepny = true
+                },
+
+                new Samochod
+                {
+                    Marka = "Porsche",
+                    Model = "911 Carrera",
+                    RokProdukcji = 2024,
+                    Paliwo = "Benzyna",
+                    Moc = 385,
+                    SkrzyniaBiegow = "Automatyczna",
+                    LiczbaMiejsc = 4,
+                    Kategoria = "Sportowe",
+                    CenaZaDobe = 1200,
+                    Zdjecie = "porsche_911.jpg",
+                    Dostepny = true
+                },
+
+                new Samochod
+                {
+                    Marka = "Volkswagen",
+                    Model = "Golf",
+                    RokProdukcji = 2023,
+                    Paliwo = "Benzyna",
+                    Moc = 150,
+                    SkrzyniaBiegow = "Manualna",
+                    LiczbaMiejsc = 5,
+                    Kategoria = "Osobowe",
+                    CenaZaDobe = 150,
+                    Zdjecie = "vw_golf.jpg",
+                    Dostepny = true
+                },
+
+                new Samochod
+                {
+                    Marka = "Toyota",
+                    Model = "Corolla",
+                    RokProdukcji = 2023,
+                    Paliwo = "Hybryda",
+                    Moc = 140,
+                    SkrzyniaBiegow = "Automatyczna",
+                    LiczbaMiejsc = 5,
+                    Kategoria = "Osobowe",
+                    CenaZaDobe = 180,
+                    Zdjecie = "toyota_corolla.jpg",
+                    Dostepny = true
+                }
+            };
+
+            await baza.InsertAllAsync(samochody);
+
+            Preferences.Default.Set(
+                "SamochodyDodane", true);
         }
     }
 }

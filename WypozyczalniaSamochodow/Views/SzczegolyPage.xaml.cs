@@ -11,7 +11,24 @@ namespace WypozyczalniaSamochodow.Views
             InitializeComponent();
 
             samochod = wybranySamochod;
+
             BindingContext = samochod;
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            await App.Baza.AktualizujDostepnosc();
+
+            var aktualny = await App.Baza.PobierzSamochod(
+                samochod.Id);
+
+            if (aktualny != null)
+            {
+                samochod = aktualny;
+                BindingContext = samochod;
+            }
         }
 
         private async void Wypozycz_Clicked(

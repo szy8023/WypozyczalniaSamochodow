@@ -25,8 +25,9 @@ namespace WypozyczalniaSamochodow.Views
         {
             await App.Baza.UtworzTabele();
 
-            rezerwacje =
-                await App.Baza.PobierzRezerwacje();
+            await App.Baza.AktualizujDostepnosc();
+
+            rezerwacje = await App.Baza.PobierzRezerwacje();
 
             FiltrujRezerwacje();
         }
@@ -42,7 +43,8 @@ namespace WypozyczalniaSamochodow.Views
             else
             {
                 ListaRezerwacji.ItemsSource = rezerwacje
-                    .Where(r => r.Status == "Aktywne")
+                    .Where(r => r.Status != "Zakończone")
+                    .OrderBy(r => r.DataOd)
                     .ToList();
             }
         }
@@ -58,9 +60,10 @@ namespace WypozyczalniaSamochodow.Views
             AktywneButton.TextColor = Colors.White;
 
             HistoriaButton.BackgroundColor =
-                Color.FromArgb("#DDDDDD");
+                Color.FromArgb("#E1E5EA");
 
-            HistoriaButton.TextColor = Colors.Black;
+            HistoriaButton.TextColor =
+                Color.FromArgb("#172C49");
 
             FiltrujRezerwacje();
         }
@@ -76,9 +79,10 @@ namespace WypozyczalniaSamochodow.Views
             HistoriaButton.TextColor = Colors.White;
 
             AktywneButton.BackgroundColor =
-                Color.FromArgb("#DDDDDD");
+                Color.FromArgb("#E1E5EA");
 
-            AktywneButton.TextColor = Colors.Black;
+            AktywneButton.TextColor =
+                Color.FromArgb("#172C49");
 
             FiltrujRezerwacje();
         }
@@ -94,29 +98,30 @@ namespace WypozyczalniaSamochodow.Views
 
             try
             {
-                bool potwierdzenie = await DisplayAlert(
-                    "Zwrot samochodu",
-                    "Czy na pewno chcesz zakończyć wypożyczenie?",
-                    "Tak",
-                    "Nie");
+                bool potwierdzenie =
+                    await DisplayAlertAsync(
+                        "Zwrot samochodu",
+                        "Czy na pewno chcesz zwrócić samochód?",
+                        "Tak",
+                        "Nie");
 
                 if (!potwierdzenie)
                     return;
 
                 await App.Baza.ZwrocSamochod(id);
 
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Sukces",
                     "Samochód został zwrócony.",
                     "OK");
 
                 await OdswiezRezerwacje();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlert(
+                await DisplayAlertAsync(
                     "Błąd",
-                    "Nie udało się zwrócić samochodu.",
+                    ex.Message,
                     "OK");
             }
             finally

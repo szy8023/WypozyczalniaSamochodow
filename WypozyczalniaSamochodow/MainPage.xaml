@@ -10,7 +10,7 @@
           Padding="15"
           RowSpacing="12">
 
-        <VerticalStackLayout Grid.Row="0" Spacing="4">
+        <VerticalStackLayout Spacing="5">
 
             <Label Text="Wypożyczalnia samochodów"
                    FontSize="26"
@@ -18,24 +18,21 @@
                    TextColor="#172C49"/>
 
             <Label Text="Wybierz samochód dla siebie"
-                   FontSize="14"
                    TextColor="Gray"/>
 
         </VerticalStackLayout>
 
         <SearchBar Grid.Row="1"
                    x:Name="Wyszukiwarka"
-                   Placeholder="Szukaj marki lub modelu"
-                   TextChanged="Wyszukiwarka_TextChanged"
-                   TextColor="Black"
-                   BackgroundColor="White"/>
+                   Placeholder="Wyszukaj samochód"
+                   TextChanged="Wyszukiwarka_TextChanged"/>
 
         <Picker Grid.Row="2"
                 x:Name="FiltrKategorii"
                 Title="Wybierz kategorię"
-                SelectedIndexChanged="FiltrKategorii_Changed"
-                TextColor="Black"
-                BackgroundColor="White">
+                TextColor="#172C49"
+                BackgroundColor="White"
+                SelectedIndexChanged="FiltrKategorii_Changed">
 
             <Picker.Items>
                 <x:String>Wszystkie</x:String>
@@ -56,8 +53,8 @@
 
             <CollectionView.EmptyView>
                 <Label Text="Nie znaleziono samochodów"
-                       HorizontalOptions="Center"
-                       TextColor="Gray"/>
+                       TextColor="Gray"
+                       HorizontalOptions="Center"/>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
@@ -65,11 +62,10 @@
 
                     <Border BackgroundColor="White"
                             Stroke="#DDDDDD"
-                            StrokeThickness="1"
-                            Padding="10">
+                            Padding="12">
 
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10"/>
+                            <RoundRectangle CornerRadius="12"/>
                         </Border.StrokeShape>
 
                         <VerticalStackLayout Spacing="8">
@@ -81,18 +77,18 @@
                             <HorizontalStackLayout Spacing="5">
 
                                 <Label Text="{Binding Marka}"
-                                       FontSize="20"
+                                       FontSize="22"
                                        FontAttributes="Bold"
-                                       TextColor="Black"/>
+                                       TextColor="#172C49"/>
 
                                 <Label Text="{Binding Model}"
-                                       FontSize="20"
+                                       FontSize="22"
                                        FontAttributes="Bold"
-                                       TextColor="Black"/>
+                                       TextColor="#172C49"/>
 
                             </HorizontalStackLayout>
 
-                            <HorizontalStackLayout Spacing="15">
+                            <HorizontalStackLayout Spacing="12">
 
                                 <Label Text="{Binding RokProdukcji}"
                                        TextColor="Gray"/>
@@ -106,44 +102,39 @@
 
                             </HorizontalStackLayout>
 
-                            <Label Text="Niedostępny"
-                                   TextColor="#B83232">
+                            <Label Text="Niedostępny dzisiaj"
+                                   TextColor="#B83232"
+                                   FontAttributes="Bold">
 
                                 <Label.Triggers>
+
                                     <DataTrigger TargetType="Label"
                                                  Binding="{Binding Dostepny}"
                                                  Value="True">
 
                                         <Setter Property="Text"
-                                                Value="Dostępny"/>
+                                                Value="Dostępny dzisiaj"/>
 
                                         <Setter Property="TextColor"
-                                                Value="#27834D"/>
+                                                Value="Green"/>
 
                                     </DataTrigger>
+
                                 </Label.Triggers>
 
                             </Label>
 
-                            <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding CenaZaDobe,
+                                   StringFormat='{0:0} zł / doba'}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#172C49"/>
 
-                                <Label Grid.Column="0"
-                                       Text="{Binding CenaZaDobe,
-                                       StringFormat='{0:0} zł / doba'}"
-                                       FontSize="20"
-                                       FontAttributes="Bold"
-                                       TextColor="#172C49"
-                                       VerticalOptions="Center"/>
-
-                                <Button Grid.Column="1"
-                                        Text="Szczegóły"
-                                        BackgroundColor="#172C49"
-                                        TextColor="White"
-                                        CornerRadius="6"
-                                        Clicked="Szczegoly_Clicked"
-                                        CommandParameter="{Binding .}"/>
-
-                            </Grid>
+                            <Button Text="Szczegóły"
+                                    BackgroundColor="#172C49"
+                                    TextColor="White"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="Szczegoly_Clicked"/>
 
                         </VerticalStackLayout>
 

@@ -62,7 +62,7 @@
                     <BoxView HeightRequest="1"
                              Color="#DDDDDD"/>
 
-                    <Label Text="Dostępne samochody"
+                    <Label Text="Dostępne dzisiaj"
                            TextColor="Gray"/>
 
                     <Label x:Name="DostepneLabel"
@@ -73,7 +73,7 @@
                     <BoxView HeightRequest="1"
                              Color="#DDDDDD"/>
 
-                    <Label Text="Niedostępne samochody"
+                    <Label Text="Niedostępne dzisiaj"
                            TextColor="Gray"/>
 
                     <Label x:Name="WypozyczoneLabel"
@@ -107,6 +107,17 @@
                     <BoxView HeightRequest="1"
                              Color="#DDDDDD"/>
 
+                    <Label Text="Zaplanowane rezerwacje"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="ZaplanowaneLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#3977C5"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
                     <Label Text="Aktywne rezerwacje"
                            TextColor="Gray"/>
 
@@ -114,6 +125,17 @@
                            FontSize="28"
                            FontAttributes="Bold"
                            TextColor="#172C49"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
+                    <Label Text="Oczekujące na zwrot"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="OczekujaceLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#B83232"/>
 
                     <BoxView HeightRequest="1"
                              Color="#DDDDDD"/>

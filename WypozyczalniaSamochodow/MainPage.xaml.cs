@@ -5,7 +5,8 @@ namespace WypozyczalniaSamochodow
 {
     public partial class MainPage : ContentPage
     {
-        private List<Samochod> samochody = new List<Samochod>();
+        private List<Samochod> samochody =
+            new List<Samochod>();
 
         public MainPage()
         {
@@ -19,7 +20,10 @@ namespace WypozyczalniaSamochodow
             base.OnAppearing();
 
             await App.Baza.UtworzTabele();
+
             await App.Baza.DodajPrzykladoweSamochody();
+
+            await App.Baza.AktualizujDostepnosc();
 
             samochody = await App.Baza.PobierzSamochody();
 
@@ -40,24 +44,27 @@ namespace WypozyczalniaSamochodow
 
         private void FiltrujSamochody()
         {
-            string tekst = Wyszukiwarka.Text ?? "";
+            string tekst =
+                Wyszukiwarka.Text?.ToLower() ?? "";
 
             string kategoria =
                 FiltrKategorii.SelectedItem?.ToString()
                 ?? "Wszystkie";
 
-            var wynik = samochody.Where(s =>
-                (s.Marka + " " + s.Model)
-                .ToLower()
-                .Contains(tekst.ToLower()));
+            var wynik = samochody
+                .Where(s =>
+                    (s.Marka + " " + s.Model)
+                    .ToLower().Contains(tekst))
+                .ToList();
 
             if (kategoria != "Wszystkie")
             {
-                wynik = wynik.Where(s =>
-                    s.Kategoria == kategoria);
+                wynik = wynik
+                    .Where(s => s.Kategoria == kategoria)
+                    .ToList();
             }
 
-            ListaSamochodow.ItemsSource = wynik.ToList();
+            ListaSamochodow.ItemsSource = wynik;
         }
 
         private async void Szczegoly_Clicked(

@@ -11,9 +11,19 @@
 
         <VerticalStackLayout Padding="15" Spacing="15">
 
-            <Image Source="{Binding Zdjecie}"
-                   HeightRequest="250"
-                   Aspect="AspectFit"/>
+            <Border BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    Padding="10">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+
+                <Image Source="{Binding Zdjecie}"
+                       HeightRequest="240"
+                       Aspect="AspectFit"/>
+
+            </Border>
 
             <HorizontalStackLayout Spacing="6">
 
@@ -29,28 +39,30 @@
 
             </HorizontalStackLayout>
 
-            <Label Text="Niedostępny"
-                   TextColor="Red"
+            <Label Text="Niedostępny dzisiaj"
+                   TextColor="#B83232"
                    FontAttributes="Bold">
 
                 <Label.Triggers>
+
                     <DataTrigger TargetType="Label"
                                  Binding="{Binding Dostepny}"
                                  Value="True">
 
                         <Setter Property="Text"
-                                Value="Dostępny"/>
+                                Value="Dostępny dzisiaj"/>
 
                         <Setter Property="TextColor"
-                                Value="#27834D"/>
+                                Value="Green"/>
 
                     </DataTrigger>
+
                 </Label.Triggers>
 
             </Label>
 
-            <Label Text="Parametry techniczne"
-                   FontSize="20"
+            <Label Text="Dane techniczne"
+                   FontSize="22"
                    FontAttributes="Bold"
                    TextColor="#172C49"/>
 
@@ -66,11 +78,10 @@
                       RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
                       RowSpacing="15">
 
-                    <Label Grid.Row="0"
-                           Text="Rok produkcji"
+                    <Label Text="Rok produkcji"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="0" Grid.Column="1"
+                    <Label Grid.Column="1"
                            Text="{Binding RokProdukcji}"
                            TextColor="Black"/>
 
@@ -78,7 +89,8 @@
                            Text="Paliwo"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="1" Grid.Column="1"
+                    <Label Grid.Row="1"
+                           Grid.Column="1"
                            Text="{Binding Paliwo}"
                            TextColor="Black"/>
 
@@ -86,15 +98,18 @@
                            Text="Moc silnika"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="2" Grid.Column="1"
-                           Text="{Binding Moc, StringFormat='{0} KM'}"
+                    <Label Grid.Row="2"
+                           Grid.Column="1"
+                           Text="{Binding Moc,
+                           StringFormat='{0} KM'}"
                            TextColor="Black"/>
 
                     <Label Grid.Row="3"
                            Text="Skrzynia biegów"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="3" Grid.Column="1"
+                    <Label Grid.Row="3"
+                           Grid.Column="1"
                            Text="{Binding SkrzyniaBiegow}"
                            TextColor="Black"/>
 
@@ -102,7 +117,8 @@
                            Text="Liczba miejsc"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="4" Grid.Column="1"
+                    <Label Grid.Row="4"
+                           Grid.Column="1"
                            Text="{Binding LiczbaMiejsc}"
                            TextColor="Black"/>
 
@@ -110,7 +126,8 @@
                            Text="Kategoria"
                            TextColor="Gray"/>
 
-                    <Label Grid.Row="5" Grid.Column="1"
+                    <Label Grid.Row="5"
+                           Grid.Column="1"
                            Text="{Binding Kategoria}"
                            TextColor="Black"/>
 
@@ -123,18 +140,20 @@
                    TextColor="Gray"/>
 
             <Label Text="{Binding CenaZaDobe,
-                         StringFormat='{0:0} zł / doba'}"
+                   StringFormat='{0:0} zł / doba'}"
                    FontSize="30"
                    FontAttributes="Bold"
                    TextColor="#172C49"/>
 
-            <Button Text="Wypożycz samochód"
+            <Label Text="Dostępność zależy od wybranego terminu rezerwacji."
+                   FontSize="14"
+                   TextColor="Gray"/>
+
+            <Button Text="Zarezerwuj samochód"
                     BackgroundColor="#172C49"
                     TextColor="White"
-                    FontSize="16"
                     HeightRequest="50"
                     CornerRadius="8"
-                    IsEnabled="{Binding Dostepny}"
                     Clicked="Wypozycz_Clicked"/>
 
         </VerticalStackLayout>
