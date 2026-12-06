@@ -227,5 +227,70 @@ namespace WypozyczalniaSamochodow.Services
                 polaczenie.Update(samochod);
             });
         }
+
+        public async Task<List<RezerwacjaInfo>> PobierzRezerwacje()
+        {
+            var wypozyczenia = await PobierzWypozyczenia();
+
+            List<RezerwacjaInfo> rezerwacje =
+                new List<RezerwacjaInfo>();
+
+            foreach (var w in wypozyczenia)
+            {
+                var samochod = await PobierzSamochod(w.SamochodId);
+                var klient = await PobierzKlienta(w.KlientId);
+
+                if (samochod == null || klient == null)
+                    continue;
+
+                rezerwacje.Add(new RezerwacjaInfo
+                {
+                    Id = w.Id,
+                    Samochod = samochod.Marka + " " + samochod.Model,
+                    Zdjecie = samochod.Zdjecie,
+                    Klient = klient.Imie + " " + klient.Nazwisko,
+                    Telefon = klient.Telefon,
+                    DataOd = w.DataOd,
+                    DataDo = w.DataDo,
+                    Koszt = w.Koszt,
+                    Status = w.Status
+                });
+            }
+
+            return rezerwacje
+                .OrderByDescending(r => r.DataOd)
+                .ToList();
+        }
+
+        public async Task ZwrocSamochod(int id)
+        {
+            await baza.RunInTransactionAsync(polaczenie =>
+            {
+                var wypozyczenie =
+                    polaczenie.Find<Wypozyczenie>(id);
+
+                if (wypozyczenie == null ||
+                    wypozyczenie.Status != "Aktywne")
+                {
+                    throw new InvalidOperationException(
+                        "Wypożyczenie nie jest aktywne.");
+                }
+
+                var samochod = polaczenie.Find<Samochod>(
+                    wypozyczenie.SamochodId);
+
+                if (samochod == null)
+                {
+                    throw new InvalidOperationException(
+                        "Nie znaleziono samochodu.");
+                }
+
+                wypozyczenie.Status = "Zakończone";
+                samochod.Dostepny = true;
+
+                polaczenie.Update(wypozyczenie);
+                polaczenie.Update(samochod);
+            });
+        }
     }
 }
