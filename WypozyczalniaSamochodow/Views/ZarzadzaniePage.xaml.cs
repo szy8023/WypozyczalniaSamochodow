@@ -81,5 +81,15 @@ namespace WypozyczalniaSamochodow.Views
 
             await OdswiezListe();
         }
+
+        private async void Klienci_Clicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new KlienciPage());
+        }
+
+        private async void Statystyki_Clicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new StatystykiPage());
+        }
     }
 }

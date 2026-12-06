@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WypozyczalniaSamochodow.Views.StatystykiPage"
+    Title="Statystyki"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="#F4F5F7">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Label Text="Statystyki wypożyczalni"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Border BackgroundColor="#172C49"
+                    StrokeThickness="0"
+                    Padding="20">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Przychód z zakończonych wypożyczeń"
+                           TextColor="White"
+                           FontSize="15"/>
+
+                    <Label x:Name="PrzychodLabel"
+                           Text="0 zł"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label Text="Samochody"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Wszystkie samochody"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="SamochodyLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#172C49"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
+                    <Label Text="Dostępne samochody"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="DostepneLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="Green"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
+                    <Label Text="Niedostępne samochody"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="WypozyczoneLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#B83232"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label Text="Rezerwacje"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Wszystkie rezerwacje"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="RezerwacjeLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#172C49"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
+                    <Label Text="Aktywne rezerwacje"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="AktywneLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#172C49"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#DDDDDD"/>
+
+                    <Label Text="Zakończone rezerwacje"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="ZakonczoneLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="Green"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label Text="Klienci"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Liczba zapisanych klientów"
+                           TextColor="Gray"/>
+
+                    <Label x:Name="KlienciLabel"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#172C49"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

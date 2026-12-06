@@ -6,7 +6,7 @@
     Title="Zarządzanie"
     BackgroundColor="#F4F5F7">
 
-    <Grid RowDefinitions="Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
           Padding="15"
           RowSpacing="12">
 
@@ -29,7 +29,24 @@
                 HeightRequest="45"
                 Clicked="Dodaj_Clicked"/>
 
-        <CollectionView Grid.Row="2"
+        <Grid Grid.Row="2"
+      ColumnDefinitions="*,*"
+      ColumnSpacing="10">
+
+            <Button Text="Klienci"
+            BackgroundColor="#172C49"
+            TextColor="White"
+            Clicked="Klienci_Clicked"/>
+
+            <Button Grid.Column="1"
+            Text="Statystyki"
+            BackgroundColor="#172C49"
+            TextColor="White"
+            Clicked="Statystyki_Clicked"/>
+
+        </Grid>
+
+        <CollectionView Grid.Row="3"
                         x:Name="ListaSamochodow"
                         SelectionMode="None">
 

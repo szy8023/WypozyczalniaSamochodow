@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WypozyczalniaSamochodow.Views.KlienciPage"
+    Title="Klienci"
+    Shell.TabBarIsVisible="False"
+    BackgroundColor="#F4F5F7">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="15"
+          RowSpacing="12">
+
+        <VerticalStackLayout Spacing="5">
+
+            <Label Text="Klienci wypożyczalni"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#172C49"/>
+
+            <Label x:Name="LiczbaKlientowLabel"
+                   TextColor="Gray"/>
+
+        </VerticalStackLayout>
+
+        <SearchBar Grid.Row="1"
+                   x:Name="Wyszukiwarka"
+                   Placeholder="Wyszukaj klienta"
+                   TextChanged="Wyszukiwarka_TextChanged"/>
+
+        <CollectionView Grid.Row="2"
+                        x:Name="ListaKlientow"
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="Brak klientów"
+                       HorizontalOptions="Center"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#DDDDDD"
+                            Padding="15">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <HorizontalStackLayout Spacing="5">
+
+                                <Label Text="{Binding Imie}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#172C49"/>
+
+                                <Label Text="{Binding Nazwisko}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#172C49"/>
+
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding Telefon,
+                                   StringFormat='Telefon: {0}'}"
+                                   TextColor="Black"/>
+
+                            <Label Text="{Binding Email,
+                                   StringFormat='E-mail: {0}'}"
+                                   TextColor="Black"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
