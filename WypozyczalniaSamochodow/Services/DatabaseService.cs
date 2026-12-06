@@ -200,5 +200,32 @@ namespace WypozyczalniaSamochodow.Services
 
             await baza.InsertAllAsync(samochody);
         }
+
+        public async Task DodajWypozyczenie(
+    Klient klient, Wypozyczenie wypozyczenie)
+        {
+            await baza.RunInTransactionAsync(polaczenie =>
+            {
+                Samochod samochod =
+                    polaczenie.Find<Samochod>(
+                        wypozyczenie.SamochodId);
+
+                if (samochod == null || !samochod.Dostepny)
+                {
+                    throw new InvalidOperationException(
+                        "Samochód niedostępny");
+                }
+
+                polaczenie.Insert(klient);
+
+                wypozyczenie.KlientId = klient.Id;
+
+                polaczenie.Insert(wypozyczenie);
+
+                samochod.Dostepny = false;
+
+                polaczenie.Update(samochod);
+            });
+        }
     }
 }
