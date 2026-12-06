@@ -95,5 +95,110 @@ namespace WypozyczalniaSamochodow.Services
             else
                 return await baza.UpdateAsync(wypozyczenie);
         }
+
+
+
+        public async Task DodajPrzykladoweSamochody()
+        {
+            int liczba = await baza.Table<Samochod>().CountAsync();
+
+            if (liczba > 0)
+                return;
+
+            List<Samochod> samochody = new List<Samochod>()
+    {
+        new Samochod
+        {
+            Marka = "BMW",
+            Model = "M4 Competition",
+            RokProdukcji = 2024,
+            Paliwo = "Benzyna",
+            Moc = 510,
+            SkrzyniaBiegow = "Automatyczna",
+            LiczbaMiejsc = 4,
+            Kategoria = "Sportowe",
+            CenaZaDobe = 650,
+            Zdjecie = "bmw_m4.jpg",
+            Dostepny = true
+        },
+
+        new Samochod
+        {
+            Marka = "Audi",
+            Model = "RS6 Avant",
+            RokProdukcji = 2024,
+            Paliwo = "Benzyna",
+            Moc = 600,
+            SkrzyniaBiegow = "Automatyczna",
+            LiczbaMiejsc = 5,
+            Kategoria = "Sportowe",
+            CenaZaDobe = 800,
+            Zdjecie = "audi_rs6.jpg",
+            Dostepny = true
+        },
+
+        new Samochod
+        {
+            Marka = "Mercedes",
+            Model = "AMG C63 S",
+            RokProdukcji = 2022,
+            Paliwo = "Benzyna",
+            Moc = 510,
+            SkrzyniaBiegow = "Automatyczna",
+            LiczbaMiejsc = 5,
+            Kategoria = "Sportowe",
+            CenaZaDobe = 700,
+            Zdjecie = "mercedes_c63.jpg",
+            Dostepny = true
+        },
+
+        new Samochod
+        {
+            Marka = "Porsche",
+            Model = "911 Carrera",
+            RokProdukcji = 2024,
+            Paliwo = "Benzyna",
+            Moc = 385,
+            SkrzyniaBiegow = "Automatyczna",
+            LiczbaMiejsc = 4,
+            Kategoria = "Sportowe",
+            CenaZaDobe = 1200,
+            Zdjecie = "porsche_911.jpg",
+            Dostepny = true
+        },
+
+        new Samochod
+        {
+            Marka = "Volkswagen",
+            Model = "Golf",
+            RokProdukcji = 2023,
+            Paliwo = "Benzyna",
+            Moc = 150,
+            SkrzyniaBiegow = "Manualna",
+            LiczbaMiejsc = 5,
+            Kategoria = "Osobowe",
+            CenaZaDobe = 150,
+            Zdjecie = "vw_golf.jpg",
+            Dostepny = true
+        },
+
+        new Samochod
+        {
+            Marka = "Toyota",
+            Model = "Corolla",
+            RokProdukcji = 2023,
+            Paliwo = "Hybryda",
+            Moc = 140,
+            SkrzyniaBiegow = "Automatyczna",
+            LiczbaMiejsc = 5,
+            Kategoria = "Osobowe",
+            CenaZaDobe = 180,
+            Zdjecie = "toyota_corolla.jpg",
+            Dostepny = true
+        }
+    };
+
+            await baza.InsertAllAsync(samochody);
+        }
     }
 }
